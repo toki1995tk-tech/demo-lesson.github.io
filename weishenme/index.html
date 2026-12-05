@@ -27,7 +27,7 @@ let progress=JSON.parse(localStorage.getItem("ws_progress")||"{}"),attempts=JSON
 function person(id){return people.find(p=>p.id===id)}
 function entry(p,l){if(!progress[p])progress[p]={};if(!progress[p][l])progress[p][l]={known:[],practice:false,best:0};return progress[p][l]}
 function pct(p,l){let x=entry(p,l),w=L[l-1];if(!w)return 0;return Math.round((x.known.length/w.words.length*.35+(x.practice?.25:0)+(x.best>=90?.4:x.best/100*.20))*100)}
-function openTill(p){for(let i=1;i<24;i++){if(entry(p,i).best<90)return i}return 24}
+function openTill(p){if(p==="milana")return 24;for(let i=1;i<24;i++){if(entry(p,i).best<90)return i}return 24}
 function saveLocal(){localStorage.setItem("ws_progress",JSON.stringify(progress));localStorage.setItem("ws_attempts",JSON.stringify(attempts))}
 function normalize(x){return (x||"").toLowerCase().replace(/[\s。，？！、,?!。.;！：:'"«»]/g,"").trim()}
 function e(x){return String(x||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
