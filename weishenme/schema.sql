@@ -3,7 +3,7 @@
 -- Do not store phone numbers, addresses, emails or sensitive data.
 create table if not exists public.weishenme_progress (
   profile text not null check (profile in ('tolkyn','yulia','aruzhan','milana')),
-  lesson integer not null check (lesson between 1 and 24),
+  lesson integer not null check (lesson between 1 and 18),
   known jsonb not null default '[]'::jsonb check (jsonb_typeof(known)='array'),
   practice boolean not null default false,
   best integer not null default 0 check (best between 0 and 100),
@@ -13,7 +13,7 @@ create table if not exists public.weishenme_progress (
 create table if not exists public.weishenme_attempts (
   id bigint generated always as identity primary key,
   profile text not null check (profile in ('tolkyn','yulia','aruzhan','milana')),
-  lesson integer not null check (lesson between 1 and 24),
+  lesson integer not null check (lesson between 1 and 18),
   score integer not null check (score between 0 and 100),
   created_at timestamptz not null default now()
 );
