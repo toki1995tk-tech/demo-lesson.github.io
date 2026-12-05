@@ -11,12 +11,13 @@
 <body>
 <div class="wrap"><header class="header"><div class="brand" onclick="go('home')">为什么<span>不?</span> <span class="tiny muted">WèiShénMe</span></div><button class="chip" id="who" onclick="chooseProfile()">👤 Выбрать профиль</button></header><div id="app" class="screen"></div></div>
 <nav class="nav" id="nav" hidden></nav>
+<script src="./lessons.js"></script>
 <script>
 "use strict";
 const URL_BASE="https://wbvvhlrrutmjawrwzwhk.supabase.co/rest/v1/";
 const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndidnZobHJydXRtamF3cnd6d2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczOTA3NjIsImV4cCI6MjEwMjk2Njc2Mn0.WkX8xb0m_NzQzeykwJgazdrgZZWh4vZpe-Igm51Yof0";
 const people=[{id:"tolkyn",name:"Толкын",role:"Ученица",symbol:"Т"},{id:"yulia",name:"Юлия",role:"Ученица",symbol:"Ю"},{id:"aruzhan",name:"Аружан",role:"Ученица",symbol:"А"},{id:"milana",name:"Милана",role:"Учитель",symbol:"米"}];
-const L=[
+const L=window.WEISHENME_LESSONS||[
 {title:"Знакомство",subtitle:"Приветствие и общение",words:[["你","nǐ","ты"],["我","wǒ","я"],["他","tā","он"],["她","tā","она"],["好","hǎo","хорошо"],["是","shì","быть, являться"],["不","bù","не"],["吗","ma","вопросительная частица"],["叫","jiào","зваться"],["什么","shénme","что"],["名字","míngzi","имя"],["谢谢","xièxie","спасибо"]],reading:"你好！我叫林娜。我是学生。我学习中文。",question:"Кем является Линь На?",options:["Учителем","Ученицей","Водителем"],correct:1,translation:"我学习中文",translationRu:"Я изучаю китайский язык",examExtra:[["Я студент","我是学生"],["Как тебя зовут?","你叫什么名字"]]},
 {title:"Числа и возраст",subtitle:"Считать и знакомиться",words:[["一","yī","один"],["二","èr","два"],["三","sān","три"],["四","sì","четыре"],["五","wǔ","пять"],["六","liù","шесть"],["七","qī","семь"],["八","bā","восемь"],["九","jiǔ","девять"],["十","shí","десять"],["几","jǐ","сколько"],["岁","suì","лет (о возрасте)"]],reading:"我叫小明。我今年八岁。我有三个朋友。",question:"Сколько лет Сяо Мину?",options:["Три","Восемь","Десять"],correct:1,translation:"我八岁",translationRu:"Мне восемь лет",examExtra:[["Мне восемь лет","我八岁"],["Три","三"]]},
 {title:"Время и занятия",subtitle:"Дни недели и расписание",words:[["今天","jīntiān","сегодня"],["明天","míngtiān","завтра"],["昨天","zuótiān","вчера"],["星期","xīngqī","неделя"],["点","diǎn","час (время)"],["分","fēn","минута"],["现在","xiànzài","сейчас"],["上午","shàngwǔ","утро, до полудня"],["下午","xiàwǔ","день, после полудня"],["回","huí","возвращаться"],["去","qù","идти"],["来","lái","приходить"]],reading:"今天星期一。现在八点。我上午去学校上课。",question:"Когда человек идёт на урок?",options:["Утром","Вечером","Ночью"],correct:0,translation:"现在八点",translationRu:"Сейчас восемь часов",examExtra:[["Сегодня","今天"],["Завтра","明天"]]}
