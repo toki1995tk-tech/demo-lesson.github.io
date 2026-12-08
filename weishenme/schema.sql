@@ -41,3 +41,7 @@ grant select,insert,update on public.weishenme_free_cards to anon;
 create policy weishenme_free_select on public.weishenme_free_cards for select to anon using (true);
 create policy weishenme_free_insert on public.weishenme_free_cards for insert to anon with check (true);
 create policy weishenme_free_update on public.weishenme_free_cards for update to anon using (true) with check (true);
+
+-- HSK1 2025 supplementary flashcards use IDs of the form hsk1:1 - hsk1:300
+alter table public.weishenme_free_cards drop constraint if exists weishenme_free_cards_card_id_check;
+alter table public.weishenme_free_cards add constraint weishenme_free_cards_card_id_check check (card_id ~ '^(?:[1-9]|1[0-8]):[0-9]{1,3}$' or card_id ~ '^hsk1:[0-9]{1,3}$');
