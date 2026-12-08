@@ -26,3 +26,18 @@ create policy "ws_demo_progress_insert" on public.weishenme_progress for insert 
 create policy "ws_demo_progress_update" on public.weishenme_progress for update to anon using (true) with check (true);
 create policy "ws_demo_attempts_select" on public.weishenme_attempts for select to anon using (true);
 create policy "ws_demo_attempts_insert" on public.weishenme_attempts for insert to anon with check (true);
+
+-- Отдельный прогресс полноэкранного свободного повторения (без влияния на экзамены)
+create table if not exists public.weishenme_free_cards (
+ profile text not null check (profile in ('tolkyn','yulia','aruzhan','milana')),
+ card_id text not null check (card_id ~ '^(?:[1-9]|1[0-8]):[0-9]{1,3}$'),
+ status text not null check (status in ('known','learning')),
+ reviews integer not null default 1 check (reviews between 0 and 100000),
+ updated_at timestamptz not null default now(),
+ primary key(profile,card_id)
+);
+alter table public.weishenme_free_cards enable row level security;
+grant select,insert,update on public.weishenme_free_cards to anon;
+create policy weishenme_free_select on public.weishenme_free_cards for select to anon using (true);
+create policy weishenme_free_insert on public.weishenme_free_cards for insert to anon with check (true);
+create policy weishenme_free_update on public.weishenme_free_cards for update to anon using (true) with check (true);
